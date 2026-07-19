@@ -1,0 +1,12 @@
+﻿.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.gemini/
+*.py[cod]
+.env
+data/*.db
+data/*.db-*
+logs/*.log
+Downloads/*
+!Downloads/.gitkeep

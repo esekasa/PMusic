@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PMusic — Auto Download Music</title>
+  <meta name="description" content="Kelola antrean unduhan musik berkualitas tinggi dari Excel atau daftar manual.">
+  <link rel="icon" type="image/png" href="https://img.icons8.com/?size=100&id=m56FEFmseGa3&format=png&color=000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <div class="ambient a"></div><div class="ambient b"></div>
+  <div class="shell">
+    <aside>
+      <a class="brand" href="/"><span><img src="https://img.icons8.com/?size=100&id=m56FEFmseGa3&format=png&color=FFFFFF" style="width:18px;height:18px;display:block" alt="Icon"></span><strong>PMusic</strong></a>
+      <nav aria-label="Navigasi utama">
+        <button id="navDashboard" class="nav active"><i>⌁</i> Dashboard</button>
+        <button id="navDownloads" class="nav"><i>⇩</i> Downloads</button>
+        <button id="navLibrary" class="nav"><i>◫</i> Library</button>
+        <button id="navLogs" class="nav"><i>▤</i> Activity Logs</button>
+      </nav>
+      <div class="side-note"><small>ENGINE STATUS</small><div><b></b> Ready to download</div><p>Fallback sources enabled</p></div>
+      <footer>PMusic v1.0<br><span>Built for your collection</span></footer>
+    </aside>
+    <main>
+      <section id="dashboardPage" class="app-page">
+        <header><div><p class="eyebrow">MUSIC AUTOMATION</p><h1>Your music, <em>effortlessly.</em></h1><p>Import a spreadsheet or paste your tracks. We handle the rest.</p></div><button id="newBatchTop" class="primary">＋ New download</button></header>
+        <section class="stats"><article><span class="icon violet">⇩</span><div><small>TOTAL TRACKS</small><strong id="totalTracks">0</strong><p>Across all batches</p></div></article><article><span class="icon mint">✓</span><div><small>COMPLETED</small><strong id="completedTracks">0</strong><p>Ready in your library</p></div></article><article><span class="icon amber">⌁</span><div><small>IN PROGRESS</small><strong id="activeTracks">0</strong><p>Downloading now</p></div></article></section>
+        <section class="workspace"><div class="panel create"><div class="panel-head"><div><p class="eyebrow">NEW BATCH</p><h2>Start a download</h2></div><span class="step">01</span></div><label>Batch name<input id="batchName" placeholder="e.g. Sunday Morning Playlist"></label><div class="tabs"><button id="tabManual" class="selected">Paste list</button><button id="tabExcel">Upload Excel</button></div><div id="manualPane"><label>Tracks <span>One title or URL per line</span><textarea id="queries" placeholder="NIKI — Every Summertime&#10;https://youtube.com/watch?v=...&#10;The Weeknd — Blinding Lights"></textarea></label></div><div id="excelPane" hidden><label id="dropzone" class="dropzone"><input id="excelFile" type="file" accept=".xlsx,.xls"><span>↥</span><strong>Drop your Excel file here</strong><small>or click to browse · .xlsx / .xls</small></label></div><button id="startBtn" class="primary wide">Start downloading <span>→</span></button><p id="formError" class="error"></p></div><div class="panel activity"><div class="panel-head"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Your downloads</h2></div></div><div id="batchList" class="batch-list"></div></div></section>
+        <section id="detail" class="panel detail" hidden><div class="panel-head"><div><p class="eyebrow">LIVE QUEUE</p><h2 id="detailTitle">Download progress</h2></div><button id="closeDetail" class="ghost">Close</button></div><div id="itemList"></div></section>
+      </section>
+      <section id="downloadsPage" class="app-page" hidden><header class="page-heading"><div><p class="eyebrow">LIVE QUEUE</p><h1>Active <em>downloads.</em></h1><p>Track every song currently waiting or downloading.</p></div><button id="downloadsNewBatch" class="primary">＋ New download</button></header><div id="downloadsList" class="page-batch-grid"></div></section>
+      <section id="libraryPage" class="app-page" hidden><header class="page-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h1>Download <em>library.</em></h1><p>Completed batch history, including successful and failed tracks.</p></div></header><div id="libraryList" class="page-batch-grid"></div></section>
+      <section id="logsPage" class="app-page" hidden><header class="page-heading"><div><p class="eyebrow">SYSTEM LOGS</p><h1>Activity <em>logs.</em></h1><p>Live events from the download engine.</p></div><button id="clearLogsBtn" class="ghost">✕ Clear Logs</button></header><section class="panel logs-section"><div id="mainLogConsole" class="log-console large"></div></section></section>
+    </main>
+  </div>
+  <div id="toast" role="status"></div><script src="/static/js/app.js"></script>
+</body>
+</html>
